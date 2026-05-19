@@ -1,16 +1,14 @@
-// background.js
-// Chrome Extension Background Service Worker for YT Super Comments
+// background.js – YouTube SPA page watcher for YT Super Comments
 
-// Listen for tab updates (especially URL changes on YouTube SPA navigation)
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === 'complete' && tab.url && tab.url.includes('youtube.com')) {
-    // Notify content script that the URL has updated or finished loading
+  // Only send the message when the page has fully loaded
+  // and the URL is indeed a YouTube page.
+  if (changeInfo.status === 'complete' && tab.url?.includes('youtube.com')) {
     chrome.tabs.sendMessage(tabId, {
       action: 'yt_page_updated',
       url: tab.url
-    }).catch(err => {
-      // Ignore errors when content script is not yet active or loaded
-      // console.log("Content script not active yet: ", err);
+    }).catch(() => {
+      // The content script may not be injected yet – safe to ignore.
     });
   }
 });

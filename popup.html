@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,37 +8,135 @@
 </head>
 <body>
   <div class="popup-container">
-    <!-- Header -->
-    <div class="popup-header">
+
+    <!-- ── Header ── -->
+    <header class="popup-header">
       <div class="brand">
-        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 7h8v2H8zm0 4h6v2H8z"/></svg>
+        <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 7h8v2H8zm0 4h6v2H8z"/>
+        </svg>
         <h1>YT Super Comments</h1>
+      </div>
+      <span class="version-badge">v1.1</span>
+    </header>
+
+    <!-- ── Active Video ── -->
+    <div class="glass-card video-card" id="video-info-card">
+      <span class="card-eyebrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="eyebrow-icon" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+        </svg>
+        Active Video
+      </span>
+      <p class="video-title" id="video-title">Detecting page…</p>
+    </div>
+
+    <!-- ── Stats ── -->
+    <div class="stats-grid" role="region" aria-label="Scraping statistics">
+      <div class="glass-card stat-item">
+        <span class="stat-value" id="scraped-count" aria-live="polite">0</span>
+        <span class="stat-label">Scraped</span>
+      </div>
+      <div class="glass-card stat-item">
+        <span class="stat-value" id="rendered-count" aria-live="polite">0</span>
+        <span class="stat-label">In DOM</span>
       </div>
     </div>
 
-    <!-- Stats Card -->
-    <div class="popup-stats">
-      <div class="stat-number" id="total-scraped-count">0</div>
-      <div class="stat-label">Total Komentar Di-scrape</div>
+    <!-- ── Progress ── -->
+    <div class="glass-card progress-card" id="progress-container">
+      <div class="progress-header">
+        <span class="progress-label">Progress</span>
+        <span class="progress-status idle" id="progress-text">Idle</span>
+      </div>
+      <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
     </div>
 
-    <!-- Quick Guide -->
-    <div class="popup-guide">
-      <h2>Cara Penggunaan:</h2>
-      <ol>
-        <li>Buka video apa saja di <strong>YouTube</strong>.</li>
-        <li>Klik ikon <strong>YT Super Comments</strong> di pojok kanan bawah halaman.</li>
-        <li>Atur batas komentar (default: 200 komentar).</li>
-        <li>Tekan tombol <strong>"Mulai Gulir & Scrape"</strong>.</li>
-        <li>Salin atau unduh komentar dalam format pilihan Anda (TXT, CSV, JSON)!</li>
+    <!-- ── Controls ── -->
+    <div class="controls-row">
+      <div class="select-wrapper">
+        <svg class="select-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+        <select id="limit-select" class="glass-select" aria-label="Comment limit">
+          <option value="50">50 comments</option>
+          <option value="100">100 comments</option>
+          <option value="200" selected>200 comments</option>
+          <option value="500">500 comments</option>
+          <option value="1000">1 000 comments</option>
+          <option value="unlimited">No limit</option>
+        </select>
+      </div>
+      <button id="action-btn" class="action-btn" disabled aria-label="Start scraping">
+        <svg class="action-icon" viewBox="0 0 24 24" id="btn-icon-svg" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span id="action-btn-text">Start</span>
+      </button>
+    </div>
+
+    <!-- ── Status message ── -->
+    <p id="status-message" class="status-msg" role="status" aria-live="polite"></p>
+
+    <!-- ── Export ── -->
+    <section class="glass-card export-tray" aria-label="Export options">
+      <p class="section-eyebrow">Export</p>
+      <button id="export-copy-btn" class="export-copy-btn" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sm">
+          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Copy all comments
+      </button>
+      <div class="download-row">
+        <button id="export-txt-btn" class="download-btn" disabled title="Download as plain text">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-xs"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          TXT
+        </button>
+        <button id="export-csv-btn" class="download-btn" disabled title="Download as CSV spreadsheet">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-xs"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          CSV
+        </button>
+        <button id="export-json-btn" class="download-btn" disabled title="Download as JSON">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-xs"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          JSON
+        </button>
+      </div>
+    </section>
+
+    <!-- ── All-time stats ── -->
+    <div class="glass-card global-bar">
+      <span class="global-label">All-time scraped</span>
+      <span class="global-value" id="global-scraped-count">0</span>
+    </div>
+
+    <!-- ── How-to guide ── -->
+    <details class="guide">
+      <summary class="guide-summary">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-xs"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        How to use
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="chevron icon-xs"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <ol class="guide-list">
+        <li>Open any video on <strong>YouTube</strong>.</li>
+        <li>Set a comment limit, then click <strong>Start</strong>.</li>
+        <li>The extension auto-scrolls &amp; extracts comments.</li>
+        <li>Export via Copy, TXT, CSV, or JSON when done.</li>
       </ol>
+    </details>
+
+    <!-- ── Toast ── -->
+    <div id="toast-notification" class="toast" role="alert" aria-live="assertive">
+      <svg class="toast-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toast-text"></span>
     </div>
 
-    <!-- Footer -->
-    <div class="popup-footer">
-      <span>Versi 1.0.0 • Made with ❤️ for Creators</span>
-    </div>
-  </div>
+    <!-- ── Footer ── -->
+    <footer class="popup-footer">YT Super Comments · v1.1.0</footer>
+
+  </div><!-- .popup-container -->
   <script src="popup.js"></script>
 </body>
 </html>
