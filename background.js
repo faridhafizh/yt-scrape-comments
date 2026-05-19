@@ -1,4 +1,4 @@
-// background.js – YouTube SPA page watcher for YT Super Comments
+// background.js – YouTube SPA page watcher for YT Scrape Comments
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   // Only send the message when the page has fully loaded

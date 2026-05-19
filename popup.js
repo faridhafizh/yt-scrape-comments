@@ -1,4 +1,4 @@
-// popup.js – YT Super Comments Extension Popup Controller
+// popup.js – YT Scrape Comments Extension Popup Controller
 
 document.addEventListener('DOMContentLoaded', () => {
   // ---------- DOM Elements ----------

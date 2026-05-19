@@ -1,4 +1,4 @@
-// content.js – Optimized Scraping Engine for YT Super Comments
+// content.js – Optimized Scraping Engine for YT Scrape Comments
 
 (function () {
   let commentsData = [];

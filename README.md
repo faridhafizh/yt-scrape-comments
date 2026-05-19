@@ -1,109 +1,106 @@
-# YT Super Comments 💬
+<div align="center">
+  <img src="assets/logo.png" alt="YT Scrape Comments Logo" width="200" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px;"/>
 
-[![Manifest V3](https://img.shields.io/badge/Chrome--Extension-Manifest--V3-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
-[![Apple Aesthetic](https://img.shields.io/badge/UI--Style-Apple--Frosted--Glass-grey?style=for-the-badge&logo=apple&logoColor=white)](#desain-antarmuka--estetika)
-[![JavaScript](https://img.shields.io/badge/Language-Vanilla--JavaScript-yellow?style=for-the-badge&logo=javascript&logoColor=black)](#prinsip-clean-code)
+  # YT Scrape Comments 💬
 
-**YT Super Comments** adalah ekstensi Google Chrome modern (Manifest V3) yang mempermudah kreator konten, periset pasar, dan developer untuk mengumpulkan, menyalin, dan mengunduh seluruh komentar YouTube dari video apa pun secara instan.
+  **The ultimate, high-performance YouTube comments extractor with a premium Apple Frosted Glass aesthetic.**
 
-Ekstensi ini dilengkapi dengan **Floating Control Widget** yang mengadopsi bahasa desain **Apple iOS & macOS (Frosted Glass Sheet)** dengan sistem tipografi **SF Mono** yang sangat presisi, elegan, dan dinamis.
+  [![Manifest V3](https://img.shields.io/badge/Chrome--Extension-Manifest--V3-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
+  [![Apple Aesthetic](https://img.shields.io/badge/UI--Style-Apple--Frosted--Glass-grey?style=for-the-badge&logo=apple&logoColor=white)](#-premium-uiux)
+  [![JavaScript](https://img.shields.io/badge/Language-Vanilla--JavaScript-yellow?style=for-the-badge&logo=javascript&logoColor=black)](#-clean-code-architecture)
+  [![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)](#-license)
 
----
-
-## ✨ Fitur Unggulan
-
-*   **Desain Apple Frosted Glass Aesthetic 🍎**:
-    *   Antarmuka melayang glassmorphic berkabut (`backdrop-filter: blur(20px) saturate(180%)`) yang terkurasi sangat detail mengikuti spesifikasi iOS & macOS sheet materials.
-    *   Mengadopsi sistem font **SF Mono** Apple untuk presisi angka statistik dan keselarasan antarmuka.
-    *   Ikon kontrol bulat yang terintegrasi halus dengan efek transisi mikro 60fps terakselerasi perangkat keras (GPU).
-*   **Auto-Scroll Engine Cerdas 🔄**:
-    *   Gulir halaman YouTube otomatis secara dinamis guna memicu pemuatan malas (*lazy load*) komentar YouTube.
-    *   Deteksi akhir halaman pintar (berhenti otomatis jika tidak ada komentar baru yang dimuat).
-    *   Batas komentar (*limit*) default sebesar **200 komentar** yang dapat dikustomisasi secara instan menjadi **100, 500, 1000, atau Tanpa Batas ("Unlimited")**.
-*   **Ekspor Data Multi-Format 💾**:
-    *   **Copy All**: Menyalin komentar terformat rapi langsung ke papan klip (*clipboard*).
-    *   **Unduh TXT**: Menyimpan dokumen teks rapi dengan nama berkas otomatis berformat **`Judul_Video-tanggal.txt`**.
-    *   **Unduh CSV**: Menyimpan data berstruktur (`Author`, `Comment`, `Likes`, `Date`, `Profile URL`) terenkripsi **UTF-8 BOM** agar terbaca sempurna di Microsoft Excel / Google Sheets tanpa merusak karakter emoji.
-    *   **Unduh JSON**: Menyediakan berkas JSON berstruktur lengkap dengan metadata video bagi kebutuhan pemrograman atau data analisis lanjutan.
-*   **Penyesuaian Mode Gelap/Terang Otomatis 🌗**:
-    *   Panel memantau dan menyesuaikan warna latar belakang, teks, dan border secara dinamis mengikuti pengaturan tema aktif YouTube (Dark/Light Mode).
-*   **Toolbar Statistik Interaktif 📊**:
-    *   Menu popup ekstensi di toolbar Chrome menampilkan statistik kumulatif total komentar yang telah berhasil Anda unduh sepanjang masa dengan animasi angka dinamis.
+  <p align="center">
+    <a href="#-features">Features</a> •
+    <a href="#-installation">Installation</a> •
+    <a href="#-how-to-use">How to Use</a> •
+    <a href="#-clean-code-architecture">Architecture</a>
+  </p>
+</div>
 
 ---
 
-## 🛠️ Struktur Proyek
+**YT Scrape Comments** is a modern Google Chrome extension (Manifest V3) designed to empower content creators, market researchers, and developers to effortlessly extract, copy, and download entire YouTube comment sections from any video instantly. 
 
-Proyek ini dirancang menggunakan standar **Manifest V3** yang mandiri tanpa pustaka eksternal pihak ketiga (Zero Dependencies) agar berukuran sangat kecil (hanya beberapa kilobyte) dan berjalan sangat kencang.
+Equipped with a **Floating Control Widget** that adopts the **Apple iOS & macOS (Frosted Glass Sheet)** design language, it utilizes the highly precise, elegant, and dynamic **SF Mono** typography system.
 
-```
-yt-super-comments/
-├── manifest.json         # Konfigurasi ekstensi Chrome Manifest V3
-├── background.js         # Service worker latar belakang untuk transisi tab SPA YouTube
-├── content.js            # Logika inti scraper, auto-scroll engine, & parser file
-├── content.css           # Styling Apple frosted-glass & animasi GPU-accelerated
-├── popup.html            # UI popup minimalis di toolbar Chrome
-├── popup.css             # Gaya CSS popup bertema SF Mono & neon blue
-├── popup.js              # Animasi counter angka statistik kumulatif
-├── README.md             # Dokumentasi resmi repositori ini
-└── icons/                # Ikon resmi dalam resolusi 16x16, 48x48, dan 128x128
-```
+## ✨ Features
 
----
+### 🍎 Premium UI/UX (Apple Frosted Glass Aesthetic)
+* **Glassmorphic Floating Interface:** Features a curated misty backdrop filter (`backdrop-filter: blur(20px) saturate(180%)`) adhering to precise iOS & macOS sheet material specifications.
+* **SF Mono Typography:** Integrates Apple’s signature SF Mono font system for statistical numerical precision and interface harmony.
+* **Micro-Animations:** Rounded control icons smoothly integrate with 60fps hardware-accelerated (GPU) micro-transitions.
+* **Auto Dark/Light Mode:** Automatically monitors and adjusts the dashboard's background, text, and border colors dynamically following your active YouTube theme.
 
-## 📦 Panduan Instalasi (Mode Pengembang)
+### 🔄 Smart Auto-Scroll Engine
+* **Dynamic Loading:** Automatically scrolls YouTube pages to trigger lazy-loading of the comment section.
+* **Intelligent End Detection:** Smartly halts the scroll engine once no new comments are detected.
+* **Customizable Limits:** Instantly adjust comment limits to **100, 200 (Default), 500, 1000, or Unlimited**.
 
-Karena ekstensi ini belum dipublikasikan secara komersial di Chrome Web Store, Anda dapat memasangnya secara manual menggunakan langkah mudah berikut:
+### 💾 Multi-Format Data Export
+Extracting data has never been easier. Pick the format that suits your analytical workflow:
+| Format | Description | Best For |
+| :--- | :--- | :--- |
+| **Copy All** | Neatly formats and copies all comments directly to your clipboard. | Quick sharing & pasting |
+| **TXT** | Saves a structured text document as `Video_Title-date.txt`. | Reading & archiving |
+| **CSV** | Encrypted in **UTF-8 BOM** (`Author`, `Comment`, `Likes`, `Date`, `Profile URL`) ensuring flawless readability in Excel/Google Sheets without breaking emojis. | Spreadsheets & Data Science |
+| **JSON** | Provides a complete structured JSON file alongside video metadata. | Developers & APIs |
 
-1.  **Unduh atau Klon Repositori**:
-    *   Klon repositori ini atau unduh zip dan ekstrak folder proyek ini ke komputer Anda (misalnya ke `D:\Projects\yt-super-comments`).
-2.  **Buka Halaman Ekstensi Chrome**:
-    *   Buka browser Google Chrome Anda.
-    *   Akses tautan **`chrome://extensions/`** di bilah alamat browser Anda.
-3.  **Aktifkan Mode Pengembang (Developer Mode)**:
-    *   Di pojok kanan atas halaman ekstensi Chrome, aktifkan tombol geser **Developer Mode** (Mode Pengembang).
-4.  **Muat Ekstensi**:
-    *   Di pojok kiri atas, klik tombol **Load unpacked** (Muat yang belum dikemas).
-    *   Jendela berkas browser akan muncul. Pilih direktori utama folder proyek ini (direktori yang berisi file `manifest.json`).
-    *   Klik **Select Folder** (Pilih Folder).
-5.  **Selesai! 🎉**:
-    *   Ekstensi **YT Super Comments** siap digunakan. Silakan buka salah satu video di YouTube untuk melihat Floating Control Widget melayang di pojok kanan bawah.
+### 📊 Interactive Statistics Toolbar
+The extension popup menu acts as a dashboard displaying the cumulative total of comments you have successfully downloaded over time, complete with dynamic number counting animations.
 
 ---
 
-## 💡 Cara Penggunaan
+## 🚀 Installation (Developer Mode)
 
-1.  Buka video YouTube apa pun yang memiliki kolom komentar.
-2.  Di pojok kanan bawah layar, klik **Ikon Bulat YT Super Comments** untuk memperluas dashboard panel mika.
-3.  Pilih **Batas Komentar** (*Limit*) yang diinginkan pada menu pilihan (misalnya default 200 komentar).
-4.  Klik tombol **"Mulai Gulir & Scrape"**. Layar akan menggulir ke bawah secara otomatis dan dashboard akan memperbarui progres pemuatan komentar secara real-time.
-5.  Setelah proses selesai atau Anda berhentikan secara manual, klik salah satu tombol ekspor di bagian bawah panel (**Salin Komentar**, **Unduh TXT**, **Unduh CSV**, atau **Unduh JSON**).
+Since this extension is an independent tool not yet publicly listed on the Chrome Web Store, you can manually install it in seconds:
 
----
-
-## 🛡️ Prinsip Clean Code yang Diterapkan
-
-Proyek ini mematuhi standar pemrograman bersih (*Clean Code Principles*) tingkat tinggi untuk menjamin kemudahan pemeliharaan (*maintainability*) dan performa terbaik:
-
-*   **Pemisahan Tanggung Jawab (Separation of Concerns)**:
-    *   `content.js` menangani seluruh manipulasi DOM YouTube dan logika komputasi data komentar.
-    *   `content.css` sepenuhnya mengisolasi visualisasi, tata letak, dan animasi transisi.
-    *   `background.js` secara mandiri mendengarkan event tingkat peramban (browser-level events).
-*   **Enkapsulasi Lingkup (Scope Encapsulation)**:
-    *   Seluruh logika `content.js` dibungkus dalam *Immediately Invoked Function Expression (IIFE)* `(function(){ ... })()` untuk mencegah pencemaran ruang lingkup global (*global scope pollution*) dan menghindari tabrakan variabel dengan pustaka internal milik YouTube.
-*   **Keandalan Event Pointer (Pointer Event Stability)**:
-    *   Menerapkan isolasi event `pointer-events: none !important` pada seluruh elemen anak di dalam tombol interaktif. Ini mencegah "fall-through" mouse pada tag SVG/Span, mengeliminasi stutter kursor, dan menjamin deteksi klik yang 100% andal.
-*   **Akselerasi GPU Perangkat Keras**:
-    *   Menghindari properti transition `all` yang memicu pemuatan ulang layout (*layout thrashing*). Menggunakan manipulasi properti transformasi `transform`, `opacity`, dan optimasi `will-change` guna menjamin rendering dinamis sehalus 60fps.
-*   **Deduplikasi Data Efisien**:
-    *   Penyaringan data ganda komentar menggunakan penanda unik string *hash* `Author + Teks` berkecepatan tinggi sebelum dimasukkan ke dalam antrean ekspor.
+1. **Download the Repository**:
+   Clone this repository or download the ZIP file and extract it to a directory (e.g., `D:\Projects\yt-scrape-comments`).
+   ```bash
+   git clone https://github.com/yourusername/yt-scrape-comments.git
+   ```
+2. **Open Chrome Extensions**:
+   Navigate to **`chrome://extensions/`** in your Google Chrome browser.
+3. **Enable Developer Mode**:
+   Toggle the **Developer Mode** switch located in the top-right corner.
+4. **Load the Extension**:
+   * Click the **Load unpacked** button in the top-left corner.
+   * Select the root directory of this project (the folder containing `manifest.json`).
+5. **Ready to Scrape! 🎉**:
+   Navigate to any YouTube video and locate the floating widget in the bottom-right corner.
 
 ---
 
-## 📄 Lisensi
+## 💡 How to Use
 
-Proyek ini dilisensikan di bawah **MIT License**. Silakan gunakan, modifikasi, dan distribusikan kode ini secara bebas bagi kepentingan pribadi maupun komersial Anda.
+1. **Open a Video**: Navigate to any YouTube video with an active comment section.
+2. **Expand the Dashboard**: Click the floating circular **YT Scrape Comments** icon at the bottom-right of your screen.
+3. **Set the Limit**: Choose your preferred comment scraping limit from the dropdown menu.
+4. **Start Scraping**: Click **"Mulai Gulir & Scrape"** (Start Scroll & Scrape). The engine will automatically scroll and fetch comments in real-time.
+5. **Export**: Once completed or manually stopped, choose your export format (Copy, TXT, CSV, or JSON) at the bottom of the panel.
 
 ---
 
-*Made with ❤️ for Creators, Researchers, and Developers.*
+## 🛡️ Clean Code Architecture
+
+This project strictly adheres to high-level Clean Code Principles, ensuring exceptional maintainability, zero external dependencies, and peak performance:
+
+* **Separation of Concerns**: 
+  * `content.js`: Handles DOM manipulation and comment data computation.
+  * `content.css`: Isolates all styling, layouts, and animations.
+  * `background.js`: Autonomously listens to browser-level events.
+* **Scope Encapsulation**: All logics in `content.js` are securely wrapped inside an Immediately Invoked Function Expression (IIFE) to prevent global scope pollution and avoid collision with YouTube's internal libraries.
+* **Pointer Event Stability**: Applies `pointer-events: none !important` to interactive child elements, preventing mouse "fall-through", eliminating cursor stuttering, and ensuring 100% reliable click detection.
+* **Hardware GPU Acceleration**: Replaces layout-thrashing `transition: all` with optimized `transform` and `opacity` manipulations, backed by `will-change` hints for 60fps rendering.
+* **Efficient Data Deduplication**: Employs a high-speed unique hash string (`Author + Text`) filter to instantly prevent duplicate data ingestion into the export queue.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**. Feel free to use, modify, and distribute this codebase for both personal and commercial endeavors.
+
+<div align="center">
+  <i>Made with ❤️ for Creators, Researchers, and Developers.</i>
+</div>
