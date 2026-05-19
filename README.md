@@ -58,7 +58,7 @@ Since this extension is an independent tool not yet publicly listed on the Chrom
 1. **Download the Repository**:
    Clone this repository or download the ZIP file and extract it to a directory (e.g., `D:\Projects\yt-scrape-comments`).
    ```bash
-   git clone https://github.com/yourusername/yt-scrape-comments.git
+   git clone https://github.com/faridhafizh/yt-scrape-comments.git
    ```
 2. **Open Chrome Extensions**:
    Navigate to **`chrome://extensions/`** in your Google Chrome browser.
