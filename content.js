@@ -125,20 +125,20 @@
     
     container.innerHTML = `
       <!-- Minimized Circular Badge -->
-      <div class="yt-sc-trigger-badge" title="Open YT Super Comments">
+      <button class="yt-sc-trigger-badge" title="Open YT Super Comments" aria-label="Open YT Super Comments">
         ${ICONS.brand}
         <span class="yt-sc-badge-count" style="display: none;">0</span>
-      </div>
+      </button>
 
       <!-- Maximized Dashboard Card -->
-      <div class="yt-sc-dashboard">
+      <div class="yt-sc-dashboard" role="dialog" aria-label="YT Super Comments Dashboard">
         <!-- Header -->
         <div class="yt-sc-header">
           <div class="yt-sc-brand">
             ${ICONS.brand}
             <h3>YT Super Comments</h3>
           </div>
-          <button class="yt-sc-close-btn" title="Minimize">
+          <button class="yt-sc-close-btn" title="Minimize" aria-label="Close Dashboard">
             ${ICONS.close}
           </button>
         </div>
@@ -177,7 +177,7 @@
           <!-- Config limits -->
           <div class="yt-sc-config-section">
             <div class="yt-sc-config-row">
-              <span class="yt-sc-config-label">Limit Comments</span>
+              <label class="yt-sc-config-label" for="yt-sc-limit-select">Limit Comments</label>
               <select class="yt-sc-select" id="yt-sc-limit-select">
                 <option value="100">100</option>
                 <option value="200" selected>200 (Default)</option>
