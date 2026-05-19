@@ -1,0 +1,3 @@
+## 2024-05-19 - Floating Triggers & Semantics
+**Learning:** Found that the floating widget trigger was implemented as a generic `div` instead of an interactive `button`, causing it to miss out on native keyboard focus states and event handling. Additionally, many of the interactive elements lacked explicit focus outlines (`:focus-visible`), which makes keyboard navigation within custom UI panels like these very difficult for users.
+**Action:** Next time, always check custom overlay panels and floating triggers to ensure they use proper semantic HTML (`<button>`), contain descriptive `aria-label`s if they only contain icons, and explicitly design `:focus-visible` states to match the visual design language.

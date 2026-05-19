@@ -74,6 +74,7 @@
 
 /* --- Minimized Trigger Badge (Sleek Apple Control Widget) --- */
 .yt-sc-trigger-badge {
+  padding: 0;
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -104,10 +105,17 @@
   z-index: 1;
 }
 
-.yt-sc-trigger-badge:hover {
+.yt-sc-trigger-badge:hover,
+.yt-sc-trigger-badge:focus-visible {
   transform: scale(1.06);
   box-shadow: 0 12px 32px var(--yt-sc-primary-glow);
   color: white;
+  outline: none;
+}
+
+.yt-sc-trigger-badge:focus-visible {
+  outline: 2px solid var(--yt-sc-primary);
+  outline-offset: 4px;
 }
 
 .yt-sc-trigger-badge:hover::before {
@@ -221,9 +229,16 @@
   transition: all 0.2s ease;
 }
 
-.yt-sc-close-btn:hover {
+.yt-sc-close-btn:hover,
+.yt-sc-close-btn:focus-visible {
   background: var(--yt-sc-card-bg);
   color: var(--yt-sc-text);
+  outline: none;
+}
+
+.yt-sc-close-btn:focus-visible {
+  outline: 2px solid var(--yt-sc-primary);
+  outline-offset: 2px;
 }
 
 .yt-sc-close-btn svg {
@@ -416,9 +431,16 @@
   will-change: transform;
 }
 
-.yt-sc-action-button:hover {
+.yt-sc-action-button:hover,
+.yt-sc-action-button:focus-visible {
   transform: scale(1.02);
   box-shadow: 0 6px 20px var(--yt-sc-primary-glow);
+  outline: none;
+}
+
+.yt-sc-action-button:focus-visible {
+  outline: 2px solid var(--yt-sc-primary);
+  outline-offset: 2px;
 }
 
 .yt-sc-action-button:active {
@@ -487,10 +509,17 @@
   will-change: transform;
 }
 
-.yt-sc-export-btn:hover {
+.yt-sc-export-btn:hover,
+.yt-sc-export-btn:focus-visible {
   background: var(--yt-sc-border-hover);
   border-color: var(--yt-sc-text-muted);
   transform: scale(1.03);
+  outline: none;
+}
+
+.yt-sc-export-btn:focus-visible {
+  outline: 2px solid var(--yt-sc-primary);
+  outline-offset: 2px;
 }
 
 .yt-sc-export-btn:active {
