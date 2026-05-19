@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YT Super Comments</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="brand">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 7h8v2H8zm0 4h6v2H8z"/></svg>
+        <h1>YT Super Comments</h1>
+      </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="popup-stats">
+      <div class="stat-number" id="total-scraped-count">0</div>
+      <div class="stat-label">Total Komentar Di-scrape</div>
+    </div>
+
+    <!-- Quick Guide -->
+    <div class="popup-guide">
+      <h2>Cara Penggunaan:</h2>
+      <ol>
+        <li>Buka video apa saja di <strong>YouTube</strong>.</li>
+        <li>Klik ikon <strong>YT Super Comments</strong> di pojok kanan bawah halaman.</li>
+        <li>Atur batas komentar (default: 200 komentar).</li>
+        <li>Tekan tombol <strong>"Mulai Gulir & Scrape"</strong>.</li>
+        <li>Salin atau unduh komentar dalam format pilihan Anda (TXT, CSV, JSON)!</li>
+      </ol>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <span>Versi 1.0.0 • Made with ❤️ for Creators</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

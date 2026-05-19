@@ -1,0 +1,570 @@
+/* content.css */
+/* Premium Glassmorphic Styles for YT Super Comments */
+
+/* Theme Variables (Apple macOS/iOS Material Specs) */
+:root {
+  --yt-sc-font: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, Monaco, monospace;
+  
+  /* Shared Apple System Palette */
+  --yt-sc-primary: hsl(210, 100%, 52%); /* Apple Blue: #0a84ff */
+  --yt-sc-primary-hover: hsl(210, 100%, 46%);
+  --yt-sc-primary-glow: hsla(210, 100%, 52%, 0.25);
+  
+  --yt-sc-accent: hsl(210, 100%, 52%);
+  --yt-sc-accent-glow: hsla(210, 100%, 52%, 0.18);
+  
+  --yt-sc-success: hsl(120, 50%, 48%); /* Apple Green: #30d158 */
+  --yt-sc-success-glow: hsla(120, 50%, 48%, 0.25);
+  
+  --yt-sc-danger: hsl(354, 86%, 58%); /* Apple Red: #ff453a */
+  
+  /* Apple System Dark Sheet Material */
+  --yt-sc-bg: rgba(28, 28, 30, 0.82);
+  --yt-sc-bg-solid: rgb(28, 28, 30);
+  --yt-sc-border: rgba(255, 255, 255, 0.12);
+  --yt-sc-border-hover: rgba(255, 255, 255, 0.2);
+  --yt-sc-text: #f5f5f7;
+  --yt-sc-text-muted: #8e8e93;
+  --yt-sc-card-bg: rgba(255, 255, 255, 0.05);
+  --yt-sc-input-bg: rgba(0, 0, 0, 0.4);
+  --yt-sc-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Light Theme Overrides (Apple Light Sheet Material) */
+.yt-sc-light {
+  --yt-sc-bg: rgba(255, 255, 255, 0.82);
+  --yt-sc-bg-solid: rgb(242, 242, 247);
+  --yt-sc-border: rgba(0, 0, 0, 0.1);
+  --yt-sc-border-hover: rgba(0, 0, 0, 0.18);
+  --yt-sc-text: #1d1d1f;
+  --yt-sc-text-muted: #86868b;
+  --yt-sc-card-bg: rgba(0, 0, 0, 0.03);
+  --yt-sc-input-bg: rgba(255, 255, 255, 0.7);
+  --yt-sc-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Floating Container Wrapper --- */
+#yt-sc-floating-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  font-family: var(--yt-sc-font);
+  direction: ltr;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none; /* Let clicks pass through when completely hidden */
+}
+
+#yt-sc-floating-container * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto; /* Re-enable clicks for items */
+}
+
+/* Fix cursor stuttering & prohibition sign: force interactive container buttons to handle all hover/pointer clicks */
+.yt-sc-trigger-badge *,
+.yt-sc-close-btn *,
+.yt-sc-action-button *,
+.yt-sc-export-btn * {
+  pointer-events: none !important;
+}
+
+/* --- Minimized Trigger Badge (Sleek Apple Control Widget) --- */
+.yt-sc-trigger-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--yt-sc-bg-solid);
+  border: 1.5px solid var(--yt-sc-primary);
+  box-shadow: 0 8px 24px var(--yt-sc-primary-glow);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, color 0.3s ease;
+  will-change: transform, box-shadow;
+  color: var(--yt-sc-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.yt-sc-trigger-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--yt-sc-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.yt-sc-trigger-badge:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 32px var(--yt-sc-primary-glow);
+  color: white;
+}
+
+.yt-sc-trigger-badge:hover::before {
+  opacity: 1;
+}
+
+.yt-sc-trigger-badge svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yt-sc-trigger-badge:hover svg {
+  transform: scale(1.08);
+}
+
+/* Count Badge on Trigger */
+.yt-sc-badge-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--yt-sc-danger);
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  border: 2px solid var(--yt-sc-bg-solid);
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  animation: pulse-danger 2s infinite;
+}
+
+/* --- Dashboard Panel (macOS Sheet / iOS Squircle Grid) --- */
+.yt-sc-dashboard {
+  width: 360px;
+  max-height: 520px;
+  border-radius: 16px;
+  background: var(--yt-sc-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--yt-sc-border);
+  box-shadow: var(--yt-sc-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: scale(0.8) translateY(20px);
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+/* Open State */
+.yt-sc-dashboard.yt-sc-open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+
+/* Header */
+.yt-sc-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--yt-sc-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(255,255,255,0));
+}
+
+.yt-sc-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yt-sc-brand svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--yt-sc-primary);
+}
+
+.yt-sc-brand h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--yt-sc-text);
+  background: linear-gradient(135deg, var(--yt-sc-text) 50%, var(--yt-sc-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.yt-sc-close-btn {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yt-sc-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yt-sc-close-btn:hover {
+  background: var(--yt-sc-card-bg);
+  color: var(--yt-sc-text);
+}
+
+.yt-sc-close-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Content Area */
+.yt-sc-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Custom Scrollbar for Dashboard Body */
+.yt-sc-body::-webkit-scrollbar {
+  width: 6px;
+}
+.yt-sc-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.yt-sc-body::-webkit-scrollbar-thumb {
+  background: var(--yt-sc-border-hover);
+  border-radius: 3px;
+}
+.yt-sc-body::-webkit-scrollbar-thumb:hover {
+  background: var(--yt-sc-text-muted);
+}
+
+/* Active Video Card Info */
+.yt-sc-video-info {
+  background: var(--yt-sc-card-bg);
+  border: 1px solid var(--yt-sc-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yt-sc-video-info span.label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--yt-sc-text-muted);
+}
+
+.yt-sc-video-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yt-sc-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+}
+
+/* Stats Dashboard Container */
+.yt-sc-stats-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.yt-sc-stat-card {
+  background: var(--yt-sc-card-bg);
+  border: 1px solid var(--yt-sc-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.yt-sc-stat-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--yt-sc-text);
+}
+
+.yt-sc-stat-label {
+  font-size: 10px;
+  color: var(--yt-sc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Progress Section */
+.yt-sc-progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yt-sc-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yt-sc-text);
+}
+
+.yt-sc-progress-status {
+  color: var(--yt-sc-accent);
+}
+
+.yt-sc-progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: var(--yt-sc-card-bg);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--yt-sc-border);
+}
+
+.yt-sc-progress-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--yt-sc-primary), var(--yt-sc-accent));
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Configurations (Limits) */
+.yt-sc-config-section {
+  background: var(--yt-sc-card-bg);
+  border: 1px solid var(--yt-sc-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yt-sc-config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.yt-sc-config-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yt-sc-text);
+}
+
+.yt-sc-select {
+  background: var(--yt-sc-input-bg);
+  color: var(--yt-sc-text);
+  border: 1px solid var(--yt-sc-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.yt-sc-select:focus {
+  border-color: var(--yt-sc-primary);
+  box-shadow: 0 0 0 2px var(--yt-sc-primary-glow);
+}
+
+/* Controller Primary Button */
+.yt-sc-action-button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--yt-sc-primary), var(--yt-sc-accent));
+  box-shadow: 0 4px 16px var(--yt-sc-primary-glow);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background 0.3s ease;
+  will-change: transform;
+}
+
+.yt-sc-action-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px var(--yt-sc-primary-glow);
+}
+
+.yt-sc-action-button:active {
+  transform: translateY(0);
+}
+
+.yt-sc-action-button svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Button States */
+.yt-sc-action-button.yt-sc-running {
+  background: linear-gradient(135deg, var(--yt-sc-danger), #ff4d4f);
+  box-shadow: 0 4px 16px rgba(255, 77, 79, 0.35);
+}
+
+.yt-sc-action-button.yt-sc-running:hover {
+  box-shadow: 0 6px 20px rgba(255, 77, 79, 0.5);
+}
+
+.yt-sc-action-button.yt-sc-completed {
+  background: linear-gradient(135deg, var(--yt-sc-success), #52c41a);
+  box-shadow: 0 4px 16px var(--yt-sc-success-glow);
+}
+
+/* --- Export Tray --- */
+.yt-sc-export-tray {
+  border-top: 1px solid var(--yt-sc-border);
+  padding: 16px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(to top, rgba(255,255,255,0.01), rgba(255,255,255,0));
+}
+
+.yt-sc-export-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--yt-sc-text-muted);
+}
+
+.yt-sc-export-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.yt-sc-export-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--yt-sc-border);
+  background: var(--yt-sc-card-bg);
+  color: var(--yt-sc-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.yt-sc-export-btn:hover {
+  background: var(--yt-sc-border-hover);
+  border-color: var(--yt-sc-text-muted);
+  transform: scale(1.03);
+}
+
+.yt-sc-export-btn:active {
+  transform: translateY(0);
+}
+
+.yt-sc-export-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Copy Button spans columns for emphasis */
+.yt-sc-export-btn.yt-sc-btn-full {
+  grid-column: span 2;
+  background: linear-gradient(to right, var(--yt-sc-card-bg), rgba(255,255,255,0.02));
+}
+
+.yt-sc-export-btn.yt-sc-btn-full:hover {
+  background: var(--yt-sc-border-hover);
+}
+
+/* Custom Disabled States */
+.yt-sc-export-btn:disabled,
+.yt-sc-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Toast/Alert Feedback Banner */
+.yt-sc-toast {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--yt-sc-bg-solid);
+  border: 1px solid var(--yt-sc-primary);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yt-sc-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 10px var(--yt-sc-primary-glow);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10000;
+}
+
+.yt-sc-toast.yt-sc-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.yt-sc-toast svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--yt-sc-success);
+}
+
+/* Keyframes */
+@keyframes pulse-danger {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 77, 79, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0);
+  }
+}
